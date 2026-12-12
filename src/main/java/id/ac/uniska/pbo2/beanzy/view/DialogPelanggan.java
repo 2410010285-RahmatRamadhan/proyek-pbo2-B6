@@ -126,8 +126,8 @@ public class DialogPelanggan extends javax.swing.JDialog {
             tandai(namaField, "Nama pelanggan wajib diisi");
             return;
         }
-        if (nama.length() > 100) {
-            tandai(namaField, "Nama pelanggan paling banyak 100 huruf");
+        if (nama.length() > 50) {
+            tandai(namaField, "Nama pelanggan paling banyak 50 huruf");
             return;
         }
         String noHp = noHpField.getText().trim();
