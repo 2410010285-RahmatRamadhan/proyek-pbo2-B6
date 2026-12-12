@@ -4,7 +4,6 @@ import id.ac.uniska.pbo2.beanzy.dao.DataAksesException;
 import id.ac.uniska.pbo2.beanzy.dao.PelangganDao;
 import id.ac.uniska.pbo2.beanzy.model.Pelanggan;
 import id.ac.uniska.pbo2.beanzy.view.PanelPelanggan;
-import java.sql.SQLException;
 import java.util.List;
 
 /**
@@ -13,9 +12,6 @@ import java.util.List;
  * (termasuk hapus yang ditolak foreign key) ditampilkan sebagai pesan yang mudah dipahami.
  */
 public class PelangganController {
-
-    /** Kode galat MySQL: baris induk tidak bisa dihapus karena masih dirujuk tabel lain. */
-    private static final int MYSQL_ROW_IS_REFERENCED = 1451;
 
     private final PelangganDao dao;
     private final PanelPelanggan view;
@@ -89,17 +85,7 @@ public class PelangganController {
         if (!view.konfirmasi("Hapus pelanggan \"" + pelanggan.nama() + "\"?")) {
             return;
         }
-        try {
-            dao.hapus(pelanggan.id());
-        } catch (DataAksesException e) {
-            if (terhalangRelasi(e)) {
-                view.tampilkanKesalahan("Pelanggan \"" + pelanggan.nama() + "\" tidak dapat dihapus "
-                        + "karena sudah tercatat pada transaksi penjualan.\n"
-                        + "Data pelanggan tetap disimpan agar riwayat penjualan tidak hilang.");
-                return;
-            }
-            throw e; // galat lain ditangani jalankan()
-        }
+        dao.hapus(pelanggan.id());
         muatData();
         view.tampilkanInfo("Pelanggan \"" + pelanggan.nama() + "\" berhasil dihapus.");
     }
@@ -107,18 +93,6 @@ public class PelangganController {
     private static String pesanNoHpGanda(Pelanggan pemilik) {
         return "No. HP " + pemilik.noHp() + " sudah terdaftar atas nama \"" + pemilik.nama()
                 + "\". Gunakan nomor lain.";
-    }
-
-    /** Menelusuri rantai penyebab: apakah galat ini berasal dari pelanggaran foreign key? */
-    static boolean terhalangRelasi(Throwable galat) {
-        for (Throwable t = galat; t != null; t = t.getCause()) {
-            if (t instanceof SQLException se
-                    && (se.getErrorCode() == MYSQL_ROW_IS_REFERENCED
-                    || "23000".equals(se.getSQLState()))) {
-                return true;
-            }
-        }
-        return false;
     }
 
     /** Menjalankan aksi; kegagalan akses data menjadi pesan di layar, bukan tumpukan galat. */
