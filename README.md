@@ -68,9 +68,7 @@ docs/diagram/                 class diagram (.drawio dan .png)
 Satu fitur satu branch (`fitur/nama-tugas`), digabung lewat pull request yang ditinjau anggota lain. Setiap anggota memiliki commit atas bagiannya sendiri. File `config.properties` tidak boleh di-commit.
  
 ## Deklarasi Penggunaan AI
- 
-Kelompok menggunakan Claude (Anthropic) sebagai alat bantu belajar dan pendamping pengerjaan, untuk keperluan berikut:
- 
-- membantu menyusun dokumen dan README.
- 
-Seluruh hasil telah dibaca, diuji, dan dipahami oleh anggota kelompok, yang bertanggung jawab atas isi proyek ini.
+
+Kelompok menggunakan Claude (Anthropic) sebagai alat bantu dalam proses pengerjaan proyek Beanzy, terutama untuk membantu penyusunan dokumen dan README.
+
+Penggunaan AI bersifat sebagai pendamping, bukan pengganti pemahaman dan tanggung jawab anggota kelompok. Setiap hasil yang digunakan telah ditinjau dan disesuaikan oleh anggota kelompok. Seluruh anggota kelompok tetap bertanggung jawab atas kode, dokumentasi, serta hasil akhir proyek Beanzy.
