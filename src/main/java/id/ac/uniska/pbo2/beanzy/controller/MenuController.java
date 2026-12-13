@@ -1,4 +1,3 @@
-
 package id.ac.uniska.pbo2.beanzy.controller;
 
 import id.ac.uniska.pbo2.beanzy.dao.DataAksesException;
@@ -26,7 +25,6 @@ public class MenuController {
         view.getCariButton().addActionListener(e -> jalankan(this::muatData));
         view.getCariField().addActionListener(e -> jalankan(this::muatData));
 
-        // Penanganan error juga berlaku saat pertama kali aplikasi dibuka.
         jalankan(this::muatData);
     }
 
@@ -52,7 +50,8 @@ public class MenuController {
             }
 
             view.tampilkanKesalahan(
-                    "Menu \"" + isian.nama() + "\" sudah ada. Gunakan nama lain."
+                    "Menu \"" + isian.nama()
+                    + "\" sudah ada. Gunakan nama lain."
             );
         }
 
@@ -82,12 +81,14 @@ public class MenuController {
 
             Menu pemilikNama = dao.cariNama(isian.nama());
 
+            // Menu yang sedang diedit tidak dianggap sebagai duplikat.
             if (pemilikNama == null || pemilikNama.id() == lama.id()) {
                 break;
             }
 
             view.tampilkanKesalahan(
-                    "Menu \"" + isian.nama() + "\" sudah ada. Gunakan nama lain."
+                    "Menu \"" + isian.nama()
+                    + "\" sudah ada. Gunakan nama lain."
             );
         }
 
@@ -117,8 +118,9 @@ public class MenuController {
     }
 
     /**
-     * Menangani kegagalan akses data agar aplikasi menampilkan pesan
-     * yang mudah dipahami, bukan stack trace kepada pengguna.
+     * Menjalankan aksi dan menangani kegagalan akses data.
+     * Termasuk kegagalan koneksi database dan penghapusan yang ditolak
+     * oleh foreign key.
      */
     private void jalankan(Runnable aksi) {
         try {
