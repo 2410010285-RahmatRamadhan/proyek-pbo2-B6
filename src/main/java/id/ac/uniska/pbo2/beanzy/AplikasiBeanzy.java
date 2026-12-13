@@ -1,14 +1,16 @@
-
 package id.ac.uniska.pbo2.beanzy;
 
 import com.formdev.flatlaf.FlatLightLaf;
+import id.ac.uniska.pbo2.beanzy.config.Database;
 import id.ac.uniska.pbo2.beanzy.controller.MenuController;
 import id.ac.uniska.pbo2.beanzy.controller.PelangganController;
 import id.ac.uniska.pbo2.beanzy.dao.MenuDao;
 import id.ac.uniska.pbo2.beanzy.dao.PelangganDao;
 import id.ac.uniska.pbo2.beanzy.dao.jdbc.MenuDaoJdbc;
-import id.ac.uniska.pbo2.beanzy.dao.memori.PelangganDaoMemori;
+import id.ac.uniska.pbo2.beanzy.dao.jdbc.PelangganDaoJdbc;
 import id.ac.uniska.pbo2.beanzy.view.JendelaUtama;
+import java.sql.Connection;
+import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import javax.swing.SwingUtilities;
 
@@ -19,8 +21,19 @@ public class AplikasiBeanzy {
         FlatLightLaf.setup();
 
         SwingUtilities.invokeLater(() -> {
+            try (Connection ignored = Database.buka()) {
+                // koneksi berhasil, aplikasi dilanjutkan
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(null,
+                        "Tidak dapat terhubung ke database.\n"
+                        + "Pastikan MySQL di XAMPP sudah menyala dan config.properties sudah dibuat.\n\n"
+                        + e.getMessage(),
+                        "Beanzy", JOptionPane.ERROR_MESSAGE);
+                return;
+            }
+
             MenuDao menuDao = new MenuDaoJdbc();
-            PelangganDao pelangganDao = new PelangganDaoMemori();
+            PelangganDao pelangganDao = new PelangganDaoJdbc();
 
             JendelaUtama jendela = new JendelaUtama();
 
