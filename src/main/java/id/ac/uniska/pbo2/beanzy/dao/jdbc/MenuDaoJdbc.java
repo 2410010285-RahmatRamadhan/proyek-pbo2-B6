@@ -10,6 +10,7 @@ import id.ac.uniska.pbo2.beanzy.dao.MenuDao;
 import id.ac.uniska.pbo2.beanzy.model.Kategori;
 import id.ac.uniska.pbo2.beanzy.model.Menu;
 import id.ac.uniska.pbo2.beanzy.model.StatusMenu;
+import java.math.RoundingMode;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -147,7 +148,8 @@ public class MenuDaoJdbc implements MenuDao {
 
     private static Menu keMenu(ResultSet rs) throws SQLException {
         return new Menu(rs.getInt("id"), rs.getString("nama"),
-                Kategori.valueOf(rs.getString("kategori")), rs.getBigDecimal("harga"),
+                Kategori.valueOf(rs.getString("kategori")),
+                rs.getBigDecimal("harga").setScale(0, RoundingMode.HALF_UP),
                 StatusMenu.valueOf(rs.getString("status")));
     }
 
