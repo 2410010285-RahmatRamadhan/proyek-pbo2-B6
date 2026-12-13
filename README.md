@@ -1,14 +1,17 @@
-# proyek-pbo2-kelompok-B6
+# proyek-pbo2-B6
+ 
 Proyek Kelompok Pemrograman Berbasis Objek 2
  
 ## Beanzy: Aplikasi Kasir Kedai Kopi
  
-Beanzy adalah aplikasi desktop Java (Swing + FlatLaf) untuk mencatat penjualan kedai kopi, mengelola data menu dan member, serta menampilkan laporan penjualan. Proyek ini dikerjakan kelompok B6, mata kuliah Pemrograman Berbasis Objek 2, Program Studi Teknik Informatika, Fakultas Teknologi Informasi, UNISKA Banjarmasin.
+Beanzy adalah aplikasi desktop berbasis Java Swing dengan FlatLaf untuk membantu proses pengelolaan data menu, pelanggan, dan transaksi penjualan kedai kopi.
+ 
+Proyek ini dikerjakan oleh kelompok B6 untuk mata kuliah Pemrograman Berbasis Objek 2, Program Studi Teknik Informatika, Fakultas Teknologi Informasi, UNISKA Banjarmasin.
  
 ## Anggota Kelompok
  
 | No | Nama | NPM |
-|----|------|-----|
+|---|---|---|
 | 1 | Rahmat Ramadhan | 2410010285 |
 | 2 | Dhea Novita Amelia Putri | 2410010360 |
 | 3 | M. Rizqon | 2410010374 |
@@ -17,58 +20,174 @@ Beanzy adalah aplikasi desktop Java (Swing + FlatLaf) untuk mencatat penjualan k
 ## Status Checkpoint
  
 | Checkpoint | Isi | Status |
-|------------|-----|--------|
-| 1 | Dokumen kebutuhan, use case, skenario, activity diagram | Selesai |
-| 2 | Class diagram, kerangka MVC, halaman Data Menu dengan DAO di memori | Selesai (repository ini) |
-| 3 | CRUD dua tabel master dengan MySQL | Belum |
+|---|---|---|
+| 1 | Dokumen kebutuhan, use case, skenario, dan activity diagram | Selesai |
+| 2 | Class diagram, kerangka MVC, dan halaman Data Menu dengan DAO di memori | Selesai |
+| 3 | CRUD dua tabel master (menu dan pelanggan) dengan MySQL | Selesai |
  
-Pada Checkpoint 2 data hanya disimpan di memori, sehingga hilang saat aplikasi ditutup.
+Pada Checkpoint 3, DAO Menu dan DAO Pelanggan telah dihubungkan dengan MySQL melalui JDBC, sehingga data tidak hilang saat aplikasi ditutup.
  
-## Cara Menjalankan
+## Persyaratan Sistem
  
-Kebutuhan: JDK 21, Apache NetBeans, dan koneksi internet untuk mengunduh FlatLaf lewat Maven.
+Pastikan perangkat telah memiliki:
  
-1. Clone repository ini, lalu di NetBeans pilih **File, Open Project** dan arahkan ke folder proyek.
-2. Klik kanan proyek, pilih **Clean and Build**. Langkah ini wajib sebelum membuka form di tab Design.
-3. Buka `AplikasiBeanzy.java`, klik kanan, pilih **Run File**.
+- JDK 21.
+- Apache Maven.
+- XAMPP dengan MySQL.
+- Apache NetBeans (opsional, untuk pengembangan melalui IDE).
+- Koneksi internet saat pertama kali Maven mengunduh dependensi proyek.
  
-Lewat terminal:
+## Persiapan Database dengan XAMPP
  
+1. Buka XAMPP Control Panel.
+2. Jalankan layanan **MySQL**.
+3. Buka phpMyAdmin melalui browser:
+ 
+   `http://localhost/phpmyadmin`
+ 
+4. Pilih menu **Import**.
+5. Pilih file `database/beanzy.sql` dari folder proyek.
+6. Jalankan proses import dan pastikan database `beanzy` beserta tabel-tabelnya berhasil dibuat.
+ 
+## Konfigurasi Koneksi Database
+ 
+Sebelum menjalankan aplikasi, buat file konfigurasi lokal berdasarkan contoh yang tersedia.
+ 
+Buka terminal pada folder utama proyek, kemudian jalankan:
+ 
+```cmd
+copy config.example.properties config.properties
 ```
-mvn compile exec:java -Dexec.mainClass=id.ac.uniska.pbo2.beanzy.AplikasiBeanzy
+ 
+Buka file `config.properties` dan sesuaikan pengaturan koneksi database:
+ 
+```properties
+db.url=jdbc:mysql://localhost:3306/beanzy
+db.user=root
+db.password=
 ```
  
-Setelah berjalan, jendela **Beanzy: Data Menu** tampil dengan beberapa data contoh. Pengguna dapat mencari, menambah, mengubah, dan menghapus menu.
+Keterangan:
+ 
+- `db.url`: alamat koneksi database MySQL.
+- `db.user`: username MySQL.
+- `db.password`: password MySQL.
+ 
+Nilai di atas merupakan contoh konfigurasi lokal. Sesuaikan dengan pengaturan MySQL pada perangkat masing-masing.
+ 
+**Penting:** File `config.properties` merupakan konfigurasi lokal dan tidak boleh di-commit atau di-push ke repository.
+ 
+## Cara Menjalankan Aplikasi
+ 
+Pastikan MySQL XAMPP sudah aktif dan file `config.properties` telah dibuat.
+ 
+### Melalui Terminal
+ 
+1. Buka terminal pada folder utama proyek.
+2. Jalankan perintah berikut untuk membersihkan dan membangun proyek:
+ 
+```cmd
+mvn clean package
+```
+ 
+3. Pastikan proses build berhasil dengan hasil `BUILD SUCCESS`.
+4. Jalankan aplikasi menggunakan perintah:
+ 
+```cmd
+mvn exec:java -Dexec.mainClass="id.ac.uniska.pbo2.beanzy.AplikasiBeanzy"
+```
+ 
+### Melalui Apache NetBeans
+ 
+1. Buka Apache NetBeans.
+2. Pilih **File > Open Project**.
+3. Arahkan ke folder proyek Beanzy.
+4. Klik kanan proyek dan pilih **Clean and Build**.
+5. Jalankan class `AplikasiBeanzy.java`.
+ 
+Setelah berjalan, jendela Beanzy menampilkan tab **Menu** dan **Pelanggan**. Pada kedua tab, pengguna dapat mencari, menambah, mengubah, dan menghapus data. Jika MySQL belum menyala atau `config.properties` belum dibuat, aplikasi menampilkan pesan yang menjelaskan penyebabnya.
  
 ## Struktur Proyek
  
-```
-src/main/java/id/ac/uniska/pbo2/beanzy
-    AplikasiBeanzy.java       titik awal; merakit DAO, jendela, dan controller
-    model/                    Menu, Pelanggan, Pengguna, Penjualan, ItemPenjualan, dan enum
-    dao/                      interface MenuDao dan PelangganDao
-    dao/memori/               implementasi di memori beserta data contoh
-    dao/jdbc/                 (Checkpoint 3)
-    service/                  (Checkpoint 4)
-    controller/               MenuController
-    view/                     PanelMenu, DialogMenu, JendelaMenu (.java dan .form), MenuTableModel
-    util/                     FormatRupiah
-    config/                   (Checkpoint 3)
-docs/diagram/                 class diagram (.drawio dan .png)
+```text
+src/main/java/id/ac/uniska/pbo2/beanzy/
+│
+├── AplikasiBeanzy.java
+│
+├── config/
+│   └── Database.java
+│
+├── controller/
+│   ├── MenuController.java
+│   └── PelangganController.java
+│
+├── dao/
+│   ├── DataAksesException.java
+│   ├── MenuDao.java
+│   ├── PelangganDao.java
+│   │
+│   ├── jdbc/
+│   │   ├── MenuDaoJdbc.java
+│   │   └── PelangganDaoJdbc.java
+│   │
+│   └── memori/
+│       ├── MenuDaoMemori.java
+│       └── PelangganDaoMemori.java
+│
+├── model/
+│
+├── view/
+│   ├── JendelaUtama.java (dan .form)
+│   ├── PanelMenu.java (dan .form), DialogMenu.java (dan .form), MenuTableModel.java
+│   └── PanelPelanggan.java (dan .form), DialogPelanggan.java (dan .form), PelangganTableModel.java
+│
+├── service/
+│
+└── util/
+ 
+database/
+└── beanzy.sql
+ 
+config.example.properties
+pom.xml
+README.md
 ```
  
-## Pola MVC
+Keterangan:
  
-- View hanya menyusun komponen dan menampilkan data. View tidak memanggil DAO.
-- Tombol tidak diberi event di tab Design. Listener dipasang oleh `MenuController` lewat getter.
-- Controller memegang `MenuDao` (interface), bukan `MenuDaoMemori`, sehingga penyimpanan dapat diganti ke MySQL tanpa mengubah tampilan.
+- `config/`: mengatur konfigurasi dan koneksi database.
+- `controller/`: mengatur alur interaksi antara view dan DAO.
+- `dao/`: berisi interface dan kontrak akses data.
+- `dao/jdbc/`: implementasi akses data menggunakan JDBC dan MySQL.
+- `dao/memori/`: implementasi penyimpanan data di memori.
+- `model/`: berisi representasi objek data aplikasi.
+- `view/`: berisi tampilan antarmuka aplikasi.
+- `service/`: disiapkan untuk pengembangan logika layanan aplikasi.
+- `util/`: berisi kelas utilitas pendukung.
+ 
+## Pola Arsitektur MVC
+ 
+Beanzy menerapkan pola arsitektur Model-View-Controller (MVC).
+ 
+- **Model:** merepresentasikan data dan objek dalam aplikasi.
+- **View:** bertanggung jawab menyusun komponen antarmuka dan menampilkan data.
+- **Controller:** mengatur alur interaksi pengguna dan menghubungkan View dengan DAO.
+- **DAO:** memisahkan proses akses data dari bagian aplikasi lainnya.
+ 
+Controller menggunakan interface DAO agar implementasi penyimpanan data dapat diganti tanpa harus mengubah bagian View. Kegagalan akses data dibungkus dalam `DataAksesException` dan ditampilkan controller sebagai pesan yang mudah dipahami, bukan tumpukan galat.
  
 ## Cara Kerja Tim
  
-Satu fitur satu branch (`fitur/nama-tugas`), digabung lewat pull request yang ditinjau anggota lain. Setiap anggota memiliki commit atas bagiannya sendiri. File `config.properties` tidak boleh di-commit.
+Pengembangan dilakukan menggunakan Git dan GitHub dengan ketentuan:
+ 
+1. Setiap tugas dikerjakan pada branch terpisah.
+2. Setiap tugas diajukan melalui Pull Request (PR).
+3. Perubahan diperiksa oleh anggota kelompok sebelum digabungkan.
+4. Penggabungan dilakukan melalui mekanisme Squash and Merge.
+5. File konfigurasi lokal seperti `config.properties`, folder `target/`, dan `.idea/` tidak boleh dimasukkan ke dalam commit.
  
 ## Deklarasi Penggunaan AI
-
-Kelompok menggunakan Claude (Anthropic) sebagai alat bantu dalam proses pengerjaan proyek Beanzy, terutama untuk membantu penyusunan dokumen dan README.
-
-Penggunaan AI bersifat sebagai pendamping, bukan pengganti pemahaman dan tanggung jawab anggota kelompok. Setiap hasil yang digunakan telah ditinjau dan disesuaikan oleh anggota kelompok. Seluruh anggota kelompok tetap bertanggung jawab atas kode, dokumentasi, serta hasil akhir proyek Beanzy.
+ 
+Kelompok menggunakan Claude (Anthropic) sebagai alat bantu belajar dan pendamping pengerjaan, termasuk membantu penyusunan dokumen dan README.
+Seluruh hasil telah dibaca, diuji, dan dipahami oleh anggota kelompok, yang bertanggung jawab atas isi proyek ini.
+ 
