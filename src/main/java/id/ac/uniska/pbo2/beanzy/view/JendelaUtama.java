@@ -17,9 +17,24 @@ public class JendelaUtama extends javax.swing.JFrame {
      */
     public JendelaUtama() {
         initComponents();
+
+        setTitle("Beanzy - Aplikasi Kasir Kedai Kopi");
+
+        // Sementara: tata letak diatur lewat kode agar isi tab mengikuti ukuran jendela.
+        // Akan diganti dengan Border Layout lewat GUI Builder setelah Checkpoint 3.
+        jPanel1.setLayout(new java.awt.BorderLayout());
+        jPanel1.add(panelMenu1, java.awt.BorderLayout.CENTER);
+        jPanel2.setLayout(new java.awt.BorderLayout());
+        jPanel2.add(panelPelanggan1, java.awt.BorderLayout.CENTER);
+        getContentPane().setLayout(new java.awt.BorderLayout());
+        getContentPane().add(jTabbedPane1, java.awt.BorderLayout.CENTER);
+
+        setSize(900, 560);
+        setMinimumSize(new java.awt.Dimension(700, 450));
     }
+    
     public PanelMenu getMenuPanel() {
-    return panelMenu1;
+        return panelMenu1;
     }
 
     public PanelPelanggan getPelangganPanel() {
