@@ -4,14 +4,19 @@ import com.formdev.flatlaf.FlatLightLaf;
 import id.ac.uniska.pbo2.beanzy.config.Database;
 import id.ac.uniska.pbo2.beanzy.controller.MenuController;
 import id.ac.uniska.pbo2.beanzy.controller.PelangganController;
+import id.ac.uniska.pbo2.beanzy.controller.PenjualanController;
 import id.ac.uniska.pbo2.beanzy.dao.MenuDao;
 import id.ac.uniska.pbo2.beanzy.dao.PelangganDao;
 import id.ac.uniska.pbo2.beanzy.dao.jdbc.MenuDaoJdbc;
 import id.ac.uniska.pbo2.beanzy.dao.jdbc.PelangganDaoJdbc;
+import id.ac.uniska.pbo2.beanzy.dao.jdbc.PenjualanDaoJdbc;
+import id.ac.uniska.pbo2.beanzy.service.PenjualanService;
 import id.ac.uniska.pbo2.beanzy.view.JendelaUtama;
+import id.ac.uniska.pbo2.beanzy.view.PanelPenjualan;
 import java.sql.Connection;
 import java.sql.SQLException;
 import javax.swing.JOptionPane;
+import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
 
 /** Titik awal aplikasi: merakit model, view, dan controller. */
@@ -39,6 +44,16 @@ public class AplikasiBeanzy {
 
             new MenuController(menuDao, jendela.getMenuPanel());
             new PelangganController(pelangganDao, jendela.getPelangganPanel());
+
+            // Transaksi (Dhea)
+            PanelPenjualan panelPenjualan = new PanelPenjualan();
+            new PenjualanController(new PenjualanService(menuDao, pelangganDao, new PenjualanDaoJdbc()),
+                    menuDao, panelPenjualan);
+            for (java.awt.Component komponen : jendela.getContentPane().getComponents()) {
+                if (komponen instanceof JTabbedPane tab) {
+                    tab.addTab("Penjualan", panelPenjualan);
+                }
+            }
 
             jendela.setLocationRelativeTo(null);
             jendela.setVisible(true);
