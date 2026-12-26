@@ -25,6 +25,64 @@ public class PanelRekapMenu extends javax.swing.JPanel {
         rekapTable.getColumnModel().getColumn(0).setPreferredWidth(40);
     }
 
+    public String getDari() { 
+        return dariField.getText(); 
+    }
+
+    public String getSampai() { 
+        return sampaiField.getText(); 
+    }
+
+    public void setRentang(String dari, String sampai) {
+        dariField.setText(dari);
+        sampaiField.setText(sampai);
+    }
+
+    public javax.swing.JButton getTampilkanButton() {
+        return tampilkanButton; 
+    }
+
+    public javax.swing.JButton getEksporButton() { 
+        return eksporButton; 
+    }
+
+    public javax.swing.table.TableModel getModel() { 
+        return rekapModel; 
+    }
+
+    public void tampilkanRekap(java.util.List<id.ac.uniska.pbo2.beanzy.model.RekapMenu> data) {
+        rekapModel.setData(data);
+    }
+
+    public void tampilkanRingkasan(String teks) { 
+        ringkasanLabel.setText(teks); 
+    }
+
+    public void tampilkanInfo(String pesan) {
+        javax.swing.JOptionPane.showMessageDialog(this, pesan, "Informasi",
+                javax.swing.JOptionPane.INFORMATION_MESSAGE);
+}
+
+    public void tampilkanPeringatan(String pesan) {
+        javax.swing.JOptionPane.showMessageDialog(this, pesan, "Perhatian",
+                javax.swing.JOptionPane.WARNING_MESSAGE);
+    }
+
+    public void tampilkanKesalahan(String pesan) {
+        javax.swing.JOptionPane.showMessageDialog(this, pesan, "Kesalahan",
+                javax.swing.JOptionPane.ERROR_MESSAGE);
+    }
+
+    /** Dialog simpan berkas CSV. Mengembalikan null jika dibatalkan. */
+    public java.nio.file.Path pilihFileCsv(String namaAwal) {
+        javax.swing.JFileChooser pemilih = new javax.swing.JFileChooser();
+        pemilih.setSelectedFile(new java.io.File(namaAwal));
+        if (pemilih.showSaveDialog(this) != javax.swing.JFileChooser.APPROVE_OPTION) {
+            return null;
+        }
+        return pemilih.getSelectedFile().toPath();
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
