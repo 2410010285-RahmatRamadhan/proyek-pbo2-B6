@@ -19,8 +19,11 @@ import javax.swing.JOptionPane;
 import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
 import id.ac.uniska.pbo2.beanzy.controller.LaporanPenjualanController;
+import id.ac.uniska.pbo2.beanzy.controller.RekapController;
 import id.ac.uniska.pbo2.beanzy.dao.jdbc.LaporanPenjualanDaoJdbc;
+import id.ac.uniska.pbo2.beanzy.dao.jdbc.RekapDaoJdbc;
 import id.ac.uniska.pbo2.beanzy.view.PanelLaporanPenjualan;
+import id.ac.uniska.pbo2.beanzy.view.PanelRekapMenu;
 
 /** Titik awal aplikasi: merakit model, view, dan controller. */
 public class AplikasiBeanzy {
@@ -48,9 +51,15 @@ public class AplikasiBeanzy {
             new MenuController(menuDao, jendela.getMenuPanel());
             new PelangganController(pelangganDao, jendela.getPelangganPanel());
             PanelLaporanPenjualan panelLaporan = new PanelLaporanPenjualan();
-new LaporanPenjualanController(new LaporanPenjualanDaoJdbc(), panelLaporan);
-jendela.tambahHalaman("Laporan Penjualan", panelLaporan);
+            new LaporanPenjualanController(new LaporanPenjualanDaoJdbc(), panelLaporan);
+            jendela.tambahHalaman("Laporan Penjualan", panelLaporan);
 
+            // Rekap Menu (Rahmat)
+            PanelRekapMenu panelRekap = new PanelRekapMenu();
+            RekapController rekapController = new RekapController(new RekapDaoJdbc(), panelRekap);
+            jendela.tambahHalaman("Rekap Menu", panelRekap);
+            rekapController.segarkan();
+            
             // Transaksi (Dhea)
             PanelPenjualan panelPenjualan = new PanelPenjualan();
             new PenjualanController(new PenjualanService(menuDao, pelangganDao, new PenjualanDaoJdbc()),
