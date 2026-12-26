@@ -18,6 +18,9 @@ import java.sql.SQLException;
 import javax.swing.JOptionPane;
 import javax.swing.JTabbedPane;
 import javax.swing.SwingUtilities;
+import id.ac.uniska.pbo2.beanzy.controller.LaporanPenjualanController;
+import id.ac.uniska.pbo2.beanzy.dao.jdbc.LaporanPenjualanDaoJdbc;
+import id.ac.uniska.pbo2.beanzy.view.PanelLaporanPenjualan;
 
 /** Titik awal aplikasi: merakit model, view, dan controller. */
 public class AplikasiBeanzy {
@@ -44,6 +47,9 @@ public class AplikasiBeanzy {
 
             new MenuController(menuDao, jendela.getMenuPanel());
             new PelangganController(pelangganDao, jendela.getPelangganPanel());
+            PanelLaporanPenjualan panelLaporan = new PanelLaporanPenjualan();
+new LaporanPenjualanController(new LaporanPenjualanDaoJdbc(), panelLaporan);
+jendela.tambahHalaman("Laporan Penjualan", panelLaporan);
 
             // Transaksi (Dhea)
             PanelPenjualan panelPenjualan = new PanelPenjualan();
