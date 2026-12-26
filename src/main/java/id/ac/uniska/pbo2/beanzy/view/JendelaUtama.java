@@ -40,6 +40,14 @@ public class JendelaUtama extends javax.swing.JFrame {
     public PanelPelanggan getPelangganPanel() {
         return panelPelanggan1;
     }
+    
+     /**
+     * Menambahkan satu halaman (tab) baru. Dipakai AplikasiBeanzy untuk
+     * memasang panel Transaksi, Laporan, dan Rekap.
+     */
+    public void tambahHalaman(String judul, javax.swing.JPanel panel) {
+        jTabbedPane1.addTab(judul, panel);
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
