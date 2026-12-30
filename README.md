@@ -28,6 +28,16 @@ Proyek ini dikerjakan oleh kelompok B6 untuk mata kuliah Pemrograman Berbasis Ob
 
 Pada Checkpoint 3, DAO Menu dan DAO Pelanggan telah dihubungkan dengan MySQL melalui JDBC, sehingga data tidak hilang saat aplikasi ditutup.
 
+## Fitur Aplikasi
+
+Beanzy menyediakan beberapa fitur utama berikut:
+
+- **Pengelolaan Menu:** menambah, melihat, mengubah, menghapus, dan mencari data menu.
+- **Pengelolaan Pelanggan:** menambah, melihat, mengubah, menghapus, dan mencari data pelanggan.
+- **Penjualan:** mencatat transaksi penjualan berdasarkan menu dan jumlah pesanan.
+- **Laporan Penjualan:** menampilkan riwayat penjualan dengan filter tanggal dan status serta menyediakan ekspor data ke CSV.
+- **Rekap Menu:** menampilkan rekap penjualan berdasarkan menu.
+
 ## Persyaratan Sistem
 
 Pastikan perangkat telah memiliki:
@@ -49,6 +59,8 @@ Pastikan perangkat telah memiliki:
 4. Pilih menu **Import**.
 5. Pilih file `database/beanzy.sql` dari folder proyek.
 6. Jalankan proses import dan pastikan database `beanzy` beserta tabel-tabelnya berhasil dibuat.
+
+**Penting:** Mengimpor ulang file `database/beanzy.sql` akan mengatur ulang database ke data contoh. Data yang sebelumnya tersimpan dapat tertimpa atau hilang. Pastikan data penting sudah dicadangkan sebelum melakukan import ulang.
 
 ## Konfigurasi Koneksi Database
 
@@ -122,52 +134,141 @@ mvn exec:java -Dexec.mainClass="id.ac.uniska.pbo2.beanzy.AplikasiBeanzy"
 4. Klik kanan proyek dan pilih **Clean and Build**.
 5. Klik kanan `AplikasiBeanzy.java`, lalu pilih **Run File**.
 
-Setelah berjalan, jendela Beanzy menampilkan tab **Menu** dan **Pelanggan**. Pada kedua tab, pengguna dapat mencari, menambah, mengubah, dan menghapus data. Jika MySQL belum menyala atau `config.properties` belum dibuat, aplikasi menampilkan pesan yang menjelaskan penyebabnya.
+Setelah berjalan, jendela utama Beanzy menyediakan lima tab:
+
+1. **Menu**
+2. **Pelanggan**
+3. **Laporan Penjualan**
+4. **Rekap Menu**
+5. **Penjualan**
+
+Pengguna dapat mengelola data menu dan pelanggan, mencatat transaksi, melihat laporan penjualan, mengekspor laporan ke CSV, serta melihat rekap penjualan per menu.
+
+Jika MySQL belum menyala atau `config.properties` belum dibuat, aplikasi menampilkan pesan yang menjelaskan penyebabnya.
+
+## Menjalankan Unit Test
+
+Proyek menyediakan unit test untuk memeriksa logika layanan penjualan dan fungsi utilitas.
+
+Untuk menjalankan seluruh unit test, buka terminal pada folder utama proyek dan jalankan:
+
+```cmd
+mvn test
+```
+
+Maven akan menjalankan pengujian yang tersedia di folder `src/test/java`.
 
 ## Struktur Proyek
 
 ```text
-src/main/java/id/ac/uniska/pbo2/beanzy/
+proyek-pbo2-B6/
 │
-├── AplikasiBeanzy.java
+├── database/
+│   └── beanzy.sql
 │
-├── config/
-│   └── Database.java
+├── docs/
+│   └── usability/
+│       ├── 01-rancangan-pengujian.md
+│       ├── 02-lembar-observasi.md
+│       ├── 03-rekap-hasil-pengujian.md
+│       └── Laporan_Usability_Testing_Beanzy.pdf
 │
-├── controller/
-│   ├── MenuController.java
-│   └── PelangganController.java
-│
-├── dao/
-│   ├── DataAksesException.java
-│   ├── MenuDao.java
-│   ├── PelangganDao.java
+├── src/
+│   ├── main/
+│   │   └── java/id/ac/uniska/pbo2/beanzy/
+│   │       ├── AplikasiBeanzy.java
+│   │       │
+│   │       ├── config/
+│   │       │   └── Database.java
+│   │       │
+│   │       ├── controller/
+│   │       │   ├── LaporanPenjualanController.java
+│   │       │   ├── MenuController.java
+│   │       │   ├── PelangganController.java
+│   │       │   ├── PenjualanController.java
+│   │       │   └── RekapController.java
+│   │       │
+│   │       ├── dao/
+│   │       │   ├── DataAksesException.java
+│   │       │   ├── LaporanPenjualanDao.java
+│   │       │   ├── MenuDao.java
+│   │       │   ├── PelangganDao.java
+│   │       │   ├── PenjualanDao.java
+│   │       │   ├── RekapDao.java
+│   │       │   │
+│   │       │   ├── jdbc/
+│   │       │   │   ├── LaporanPenjualanDaoJdbc.java
+│   │       │   │   ├── MenuDaoJdbc.java
+│   │       │   │   ├── package-info.java
+│   │       │   │   ├── PelangganDaoJdbc.java
+│   │       │   │   ├── PenjualanDaoJdbc.java
+│   │       │   │   └── RekapDaoJdbc.java
+│   │       │   │
+│   │       │   └── memori/
+│   │       │       ├── MenuDaoMemori.java
+│   │       │       └── PelangganDaoMemori.java
+│   │       │
+│   │       ├── model/
+│   │       │   ├── BarisLaporanPenjualan.java
+│   │       │   ├── ItemPenjualan.java
+│   │       │   ├── Kategori.java
+│   │       │   ├── Menu.java
+│   │       │   ├── Pelanggan.java
+│   │       │   ├── Pengguna.java
+│   │       │   ├── Penjualan.java
+│   │       │   ├── Peran.java
+│   │       │   ├── RekapMenu.java
+│   │       │   ├── StatusMenu.java
+│   │       │   └── StatusPenjualan.java
+│   │       │
+│   │       ├── service/
+│   │       │   ├── AturanPenjualanException.java
+│   │       │   ├── BarisKeranjang.java
+│   │       │   ├── package-info.java
+│   │       │   └── PenjualanService.java
+│   │       │
+│   │       ├── util/
+│   │       │   ├── EksporCsv.java
+│   │       │   ├── Format.java
+│   │       │   └── FormatRupiah.java
+│   │       │
+│   │       └── view/
+│   │           ├── DialogMenu.form
+│   │           ├── DialogMenu.java
+│   │           ├── DialogPelanggan.form
+│   │           ├── DialogPelanggan.java
+│   │           ├── JendelaMenu.form
+│   │           ├── JendelaMenu.java
+│   │           ├── JendelaUtama.form
+│   │           ├── JendelaUtama.java
+│   │           ├── KeranjangTableModel.java
+│   │           ├── LaporanPenjualanTableModel.java
+│   │           ├── MenuTableModel.java
+│   │           ├── PanelLaporanPenjualan.form
+│   │           ├── PanelLaporanPenjualan.java
+│   │           ├── PanelMenu.form
+│   │           ├── PanelMenu.java
+│   │           ├── PanelPelanggan.form
+│   │           ├── PanelPelanggan.java
+│   │           ├── PanelPenjualan.form
+│   │           ├── PanelPenjualan.java
+│   │           ├── PanelRekapMenu.form
+│   │           ├── PanelRekapMenu.java
+│   │           ├── PelangganTableModel.java
+│   │           ├── RekapMenuTableModel.java
+│   │           └── RupiahRenderer.java
 │   │
-│   ├── jdbc/
-│   │   ├── MenuDaoJdbc.java
-│   │   └── PelangganDaoJdbc.java
-│   │
-│   └── memori/
-│       ├── MenuDaoMemori.java
-│       └── PelangganDaoMemori.java
+│   └── test/
+│       └── java/id/ac/uniska/pbo2/beanzy/
+│           ├── service/
+│           │   └── PenjualanServiceTest.java
+│           └── util/
+│               ├── EksporCsvTest.java
+│               └── FormatTest.java
 │
-├── model/
-│
-├── view/
-│   ├── JendelaUtama.java (dan .form)
-│   ├── PanelMenu.java (dan .form), DialogMenu.java (dan .form), MenuTableModel.java
-│   └── PanelPelanggan.java (dan .form), DialogPelanggan.java (dan .form), PelangganTableModel.java
-│
-├── service/
-│
-└── util/
-
-database/
-└── beanzy.sql
-
-config.example.properties
-pom.xml
-README.md
+├── config.example.properties
+├── pom.xml
+└── README.md
 ```
 
 Keterangan:
@@ -178,9 +279,12 @@ Keterangan:
 - `dao/jdbc/`: implementasi akses data menggunakan JDBC dan MySQL.
 - `dao/memori/`: implementasi penyimpanan data di memori.
 - `model/`: berisi representasi objek data aplikasi.
-- `view/`: berisi tampilan antarmuka aplikasi.
-- `service/`: disiapkan untuk pengembangan logika layanan aplikasi.
-- `util/`: berisi kelas utilitas pendukung.
+- `service/`: mengatur logika layanan dan proses bisnis penjualan.
+- `util/`: menyediakan fungsi pendukung, termasuk format data dan ekspor CSV.
+- `view/`: berisi tampilan antarmuka aplikasi dan model tabel.
+- `src/test/`: berisi unit test untuk layanan dan utilitas aplikasi.
+- `database/`: berisi file SQL untuk menyiapkan database.
+- `docs/usability/`: berisi rancangan, lembar observasi, rekap, dan laporan pengujian kegunaan.
 
 ## Pola Arsitektur MVC
 
@@ -190,8 +294,25 @@ Beanzy menerapkan pola arsitektur Model-View-Controller (MVC).
 - **View:** bertanggung jawab menyusun komponen antarmuka dan menampilkan data.
 - **Controller:** mengatur alur interaksi pengguna dan menghubungkan View dengan DAO.
 - **DAO:** memisahkan proses akses data dari bagian aplikasi lainnya.
+- **Service:** menangani logika bisnis yang berkaitan dengan proses layanan aplikasi.
 
 Controller menggunakan interface DAO agar implementasi penyimpanan data dapat diganti tanpa harus mengubah bagian View. Kegagalan akses data dibungkus dalam `DataAksesException` dan ditampilkan controller sebagai pesan yang mudah dipahami, bukan tumpukan galat.
+
+## Dokumentasi Usability Testing
+
+Dokumentasi pengujian kegunaan aplikasi Beanzy tersedia pada folder `docs/usability/`.
+
+Laporan utama:
+
+[Laporan Uji Kegunaan Beanzy (PDF)](docs/usability/Laporan_Usability_Testing_Beanzy.pdf)
+
+Dokumentasi pendukung:
+
+- [Rancangan Pengujian](docs/usability/01-rancangan-pengujian.md)
+- [Lembar Observasi](docs/usability/02-lembar-observasi.md)
+- [Rekap Hasil Pengujian](docs/usability/03-rekap-hasil-pengujian.md)
+
+Hasil pengujian dan temuan dalam laporan harus berdasarkan sesi pengujian dengan peserta nyata. Contoh simulasi tidak digunakan sebagai hasil pengujian aktual.
 
 ## Cara Kerja Tim
 
@@ -205,6 +326,8 @@ Pengembangan dilakukan menggunakan Git dan GitHub dengan ketentuan:
 
 ## Deklarasi Penggunaan AI
 
-Dalam pengerjaan proyek Beanzy, kelompok menggunakan Claude (Anthropic) sebagai alat bantu untuk mendukung proses belajar dan pengembangan proyek, termasuk membantu penyusunan dokumentasi, pemeriksaan kode, serta perbaikan penulisan README.
+Dalam pengerjaan proyek Beanzy, kelompok menggunakan alat bantu AI, termasuk Claude (Anthropic) dan ChatGPT, untuk mendukung proses belajar dan pengembangan proyek. Penggunaannya mencakup bantuan penyusunan draf dokumentasi, perbaikan penulisan README, pemeriksaan kode, serta penyusunan contoh simulasi untuk keperluan perencanaan pengujian.
 
-Setiap saran dan hasil yang diperoleh dari penggunaan AI ditinjau kembali oleh anggota kelompok. Tanggung jawab terhadap kode program, dokumentasi, pengujian, dan hasil akhir proyek tetap berada pada masing-masing anggota kelompok.
+Contoh simulasi yang dibuat dengan bantuan AI bukan merupakan hasil pengujian peserta nyata dan tidak digunakan sebagai bukti hasil pengujian aktual.
+
+Setiap saran dan hasil yang diperoleh dari penggunaan AI perlu ditinjau kembali oleh anggota kelompok. Tanggung jawab terhadap kode program, dokumentasi, pengujian, dan hasil akhir proyek tetap berada pada masing-masing anggota kelompok.
