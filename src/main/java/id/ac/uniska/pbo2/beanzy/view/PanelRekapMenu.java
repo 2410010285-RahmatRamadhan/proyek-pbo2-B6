@@ -46,6 +46,18 @@ public class PanelRekapMenu extends javax.swing.JPanel {
         return eksporButton; 
     }
 
+    public javax.swing.JButton getHariIniButton() {
+        return hariIniButton;
+    }
+
+    public javax.swing.JButton getMingguIniButton() {
+        return mingguIniButton;
+    }
+
+    public javax.swing.JButton getBulanIniButton() {
+        return bulanIniButton;
+    }
+    
     public javax.swing.table.TableModel getModel() { 
         return rekapModel; 
     }
@@ -98,6 +110,9 @@ public class PanelRekapMenu extends javax.swing.JPanel {
         jLabel2 = new javax.swing.JLabel();
         sampaiField = new javax.swing.JTextField();
         tampilkanButton = new javax.swing.JButton();
+        hariIniButton = new javax.swing.JButton();
+        mingguIniButton = new javax.swing.JButton();
+        bulanIniButton = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         rekapTable = new javax.swing.JTable();
         bawahPanel = new javax.swing.JPanel();
@@ -124,6 +139,15 @@ public class PanelRekapMenu extends javax.swing.JPanel {
         tampilkanButton.setText("Tampilkan");
         penyaringPanel.add(tampilkanButton);
 
+        hariIniButton.setText("Hari ini");
+        penyaringPanel.add(hariIniButton);
+
+        mingguIniButton.setText("Minggu ini");
+        penyaringPanel.add(mingguIniButton);
+
+        bulanIniButton.setText("Bulan ini");
+        penyaringPanel.add(bulanIniButton);
+
         add(penyaringPanel, java.awt.BorderLayout.NORTH);
 
         rekapTable.setModel(rekapModel);
@@ -143,11 +167,14 @@ public class PanelRekapMenu extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel bawahPanel;
+    private javax.swing.JButton bulanIniButton;
     private javax.swing.JTextField dariField;
     private javax.swing.JButton eksporButton;
+    private javax.swing.JButton hariIniButton;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JButton mingguIniButton;
     private javax.swing.JPanel penyaringPanel;
     private javax.swing.JTable rekapTable;
     private javax.swing.JLabel ringkasanLabel;
