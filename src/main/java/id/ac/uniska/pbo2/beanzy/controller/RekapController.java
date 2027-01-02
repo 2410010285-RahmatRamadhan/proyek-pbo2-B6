@@ -14,6 +14,8 @@ import java.io.IOException;
 import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeParseException;
+import java.time.DayOfWeek;
+import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 
 /**
@@ -35,6 +37,11 @@ public class RekapController {
         view.setRentang(Format.tanggal(hariIni.withDayOfMonth(1)), Format.tanggal(hariIni));
         view.getTampilkanButton().addActionListener(e -> segarkan());
         view.getEksporButton().addActionListener(e -> ekspor());
+        view.getHariIniButton().addActionListener(e -> pilihRentang(LocalDate.now()));
+        view.getMingguIniButton().addActionListener(e -> pilihRentang(
+                LocalDate.now().with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY))));
+        view.getBulanIniButton().addActionListener(e -> pilihRentang(
+                LocalDate.now().withDayOfMonth(1)));
     }
     
     public void segarkan() {
@@ -43,6 +50,12 @@ public class RekapController {
         } catch (DataAksesException e) {
             view.tampilkanKesalahan(e.getMessage());
         }
+    }
+    
+    /** Mengisi rentang dari tanggal awal sampai hari ini, lalu langsung menampilkan rekap. */
+    private void pilihRentang(LocalDate dari) {
+        view.setRentang(Format.tanggal(dari), Format.tanggal(LocalDate.now()));
+        segarkan();
     }
 
     private void tampilkan() {
