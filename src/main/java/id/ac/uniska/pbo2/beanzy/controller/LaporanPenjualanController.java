@@ -9,10 +9,15 @@ import id.ac.uniska.pbo2.beanzy.util.Format;
 import id.ac.uniska.pbo2.beanzy.view.PanelLaporanPenjualan;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.nio.file.AccessDeniedException;
+import java.nio.file.FileSystemException;
+import java.nio.file.NoSuchFileException;
 import java.nio.file.Path;
+import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.time.temporal.TemporalAdjusters;
 import java.util.List;
 
 /**
@@ -38,6 +43,9 @@ public class LaporanPenjualanController {
         view.getDariField().addActionListener(e -> jalankan(this::muatData));
         view.getSampaiField().addActionListener(e -> jalankan(this::muatData));
         view.getResetButton().addActionListener(e -> jalankan(this::aturUlang));
+        view.getHariIniButton().addActionListener(e -> jalankan(this::tampilkanHariIni));
+        view.getMingguIniButton().addActionListener(e -> jalankan(this::tampilkanMingguIni));
+        view.getBulanIniButton().addActionListener(e -> jalankan(this::tampilkanBulanIni));
         view.getEksporButton().addActionListener(e -> jalankan(this::ekspor));
 
         jalankan(this::aturUlang);
@@ -46,8 +54,40 @@ public class LaporanPenjualanController {
     /** Mengembalikan filter ke awal bulan ini sampai hari ini, status Semua, lalu memuat data. */
     private void aturUlang() {
         LocalDate hariIni = LocalDate.now();
-        view.aturFilter(hariIni.withDayOfMonth(1), hariIni);
+        view.aturFilter(awalBulan(hariIni), hariIni);
         muatData();
+    }
+
+    // Tombol pilih cepat: kolom tanggal terisi otomatis dan data langsung ditampilkan.
+    // Pilihan status tidak diubah. Urutan dan istilah tombol disamakan dengan Rekap Menu.
+
+    private void tampilkanHariIni() {
+        LocalDate hariIni = LocalDate.now();
+        tampilkanRentang(hariIni, hariIni);
+    }
+
+    private void tampilkanMingguIni() {
+        LocalDate hariIni = LocalDate.now();
+        tampilkanRentang(awalMinggu(hariIni), hariIni);
+    }
+
+    private void tampilkanBulanIni() {
+        LocalDate hariIni = LocalDate.now();
+        tampilkanRentang(awalBulan(hariIni), hariIni);
+    }
+
+    private void tampilkanRentang(LocalDate dari, LocalDate sampai) {
+        view.aturTanggal(dari, sampai);
+        muatData();
+    }
+
+    /** Hari Senin pada minggu dari tanggal yang diberikan (tanggal itu sendiri jika hari Senin). */
+    static LocalDate awalMinggu(LocalDate tanggal) {
+        return tanggal.with(TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
+    }
+
+    static LocalDate awalBulan(LocalDate tanggal) {
+        return tanggal.withDayOfMonth(1);
     }
 
     /** Memeriksa filter, mengambil data dari DAO, lalu meminta view menampilkannya. */
@@ -87,10 +127,28 @@ public class LaporanPenjualanController {
         try {
             EksporCsv.tulis(view.getModelTabel(), berkas);
         } catch (IOException e) {
-            view.tampilkanKesalahan("Berkas tidak dapat disimpan.\n" + e.getMessage());
+            view.tampilkanKesalahan(pesanGagalSimpan(e, berkas));
             return;
         }
         view.tampilkanInfo("Laporan berhasil disimpan ke " + berkas);
+    }
+
+    /** Mengubah galat berkas menjadi kalimat yang menyebut kemungkinan penyebab dan jalan keluarnya. */
+    static String pesanGagalSimpan(IOException e, Path berkas) {
+        String dasar = "Berkas tidak dapat disimpan:\n" + berkas + "\n\n";
+        if (e instanceof AccessDeniedException) {
+            return dasar + "Windows menolak akses ke lokasi ini. Coba simpan di folder lain, "
+                    + "misalnya Desktop atau Downloads. Jika berkasnya sudah ada, "
+                    + "pastikan tidak berstatus hanya-baca.";
+        }
+        if (e instanceof NoSuchFileException) {
+            return dasar + "Folder tujuan tidak ditemukan. Pilih folder lain.";
+        }
+        if (e instanceof FileSystemException fse && fse.getReason() != null) {
+            return dasar + "Berkas mungkin sedang terbuka di program lain (misalnya Excel). "
+                    + "Tutup dulu, lalu coba lagi.\n(" + fse.getReason() + ")";
+        }
+        return dasar + e.getClass().getSimpleName() + ": " + e.getMessage();
     }
 
     private String namaBerkasAwal() {

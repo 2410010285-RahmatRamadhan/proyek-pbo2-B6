@@ -63,6 +63,11 @@ public class PanelLaporanPenjualan extends javax.swing.JPanel {
         resetButton = new javax.swing.JButton();
         eksporPanel = new javax.swing.JPanel();
         eksporButton = new javax.swing.JButton();
+        cepatPanel = new javax.swing.JPanel();
+        cepatLabel = new javax.swing.JLabel();
+        hariIniButton = new javax.swing.JButton();
+        mingguIniButton = new javax.swing.JButton();
+        bulanIniButton = new javax.swing.JButton();
         tabelScroll = new javax.swing.JScrollPane();
         laporanTable = new javax.swing.JTable();
         infoLabel = new javax.swing.JLabel();
@@ -106,6 +111,22 @@ public class PanelLaporanPenjualan extends javax.swing.JPanel {
         eksporPanel.add(eksporButton);
 
         atasPanel.add(eksporPanel, java.awt.BorderLayout.EAST);
+        cepatPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(8, 0, 0, 0));
+        cepatPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 0));
+        cepatLabel.setText("Pilih cepat:");
+
+        cepatPanel.add(cepatLabel);
+        hariIniButton.setText("Hari ini");
+
+        cepatPanel.add(hariIniButton);
+        mingguIniButton.setText("Minggu ini");
+
+        cepatPanel.add(mingguIniButton);
+        bulanIniButton.setText("Bulan ini");
+
+        cepatPanel.add(bulanIniButton);
+
+        atasPanel.add(cepatPanel, java.awt.BorderLayout.SOUTH);
 
         add(atasPanel, java.awt.BorderLayout.NORTH);
 
@@ -130,6 +151,18 @@ public class PanelLaporanPenjualan extends javax.swing.JPanel {
 
     public JButton getEksporButton() {
         return eksporButton;
+    }
+
+    public JButton getHariIniButton() {
+        return hariIniButton;
+    }
+
+    public JButton getMingguIniButton() {
+        return mingguIniButton;
+    }
+
+    public JButton getBulanIniButton() {
+        return bulanIniButton;
     }
 
     public JTextField getDariField() {
@@ -157,10 +190,15 @@ public class PanelLaporanPenjualan extends javax.swing.JPanel {
         };
     }
 
-    /** Mengisi kembali filter: rentang tanggal yang diberikan dan status "Semua". */
-    public void aturFilter(LocalDate dari, LocalDate sampai) {
+    /** Mengisi kolom tanggal saja; pilihan status tidak diubah. */
+    public void aturTanggal(LocalDate dari, LocalDate sampai) {
         dariField.setText(Format.tanggal(dari));
         sampaiField.setText(Format.tanggal(sampai));
+    }
+
+    /** Mengisi kembali filter: rentang tanggal yang diberikan dan status "Semua". */
+    public void aturFilter(LocalDate dari, LocalDate sampai) {
+        aturTanggal(dari, sampai);
         statusCombo.setSelectedIndex(0);
     }
 
@@ -222,13 +260,18 @@ public class PanelLaporanPenjualan extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel atasPanel;
+    private javax.swing.JButton bulanIniButton;
+    private javax.swing.JLabel cepatLabel;
+    private javax.swing.JPanel cepatPanel;
     private javax.swing.JTextField dariField;
     private javax.swing.JLabel dariLabel;
     private javax.swing.JButton eksporButton;
     private javax.swing.JPanel eksporPanel;
     private javax.swing.JPanel filterPanel;
+    private javax.swing.JButton hariIniButton;
     private javax.swing.JLabel infoLabel;
     private javax.swing.JTable laporanTable;
+    private javax.swing.JButton mingguIniButton;
     private javax.swing.JButton resetButton;
     private javax.swing.JTextField sampaiField;
     private javax.swing.JLabel sampaiLabel;
