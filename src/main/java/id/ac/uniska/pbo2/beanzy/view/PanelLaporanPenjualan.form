@@ -123,6 +123,47 @@
             </Component>
           </SubComponents>
         </Container>
+        <Container class="javax.swing.JPanel" name="cepatPanel">
+          <Properties>
+            <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
+              <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
+                <EmptyBorder bottom="0" left="0" right="0" top="8"/>
+              </Border>
+            </Property>
+          </Properties>
+          <Constraints>
+            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+              <BorderConstraints direction="South"/>
+            </Constraint>
+          </Constraints>
+          <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
+              <Property name="alignment" type="int" value="0"/>
+              <Property name="horizontalGap" type="int" value="8"/>
+              <Property name="verticalGap" type="int" value="0"/>
+          </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="cepatLabel">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Pilih cepat:"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="hariIniButton">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Hari ini"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="mingguIniButton">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Minggu ini"/>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="bulanIniButton">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Bulan ini"/>
+              </Properties>
+            </Component>
+          </SubComponents>
+        </Container>
       </SubComponents>
     </Container>
     <Container class="javax.swing.JScrollPane" name="tabelScroll">
